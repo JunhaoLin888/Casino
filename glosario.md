@@ -30,9 +30,9 @@
     - **Camarero:** Rol que desempeña un empleado cuyo objetivo es cobrar y vender los productos del bar.
       
 - **Partida:** Periodo en el que se desarrolla un juego con uno o más clientes.
-  - **idPartida:** Número de identificación único de cada partida.
-  - **hora_inicio:** Hora en la que empieza la partida.
-  - **hora_final:** Hora en la que finaliza la partida.
+  - **IdPartida:** Número de identificación único de cada partida.
+  - **HoraInicio:** Hora en la que empieza la partida.
+  - **HoraFinal:** Hora en la que finaliza la partida.
   - **Bote:** Suma de fichas puestas por cada participante a repartir según las normas del juego y quién gane.
 
 - **Sala:** Lugar en el que se desarrollan una o más partidas de un solo juego.
@@ -40,7 +40,7 @@
   - **Privada:** Indica si una sala es exclusiva del casino y se reserva para el uso de personas determinadas.
   - **Abierta:** Indica si la sala está abierta o no.
 
-- **Factura:** Documento que genera el cliente para reservar una partida.
+- **Factura:** Documento que emite el casino al cliente para reservar una partida.
   - **NumeroFactura:** Número de identificación único de cada factura.
   - **Importe:** Monto total de dinero gastado en la factura.
 
@@ -69,10 +69,10 @@
 
 - **Mesa:** Especialización de juego correspondiente a los juegos de mesa dirigidos por un crupier dentro del casino.
   - **NumeroMesa:** Número de identificación único de cada mesa.
-  - **numeroJugadores:** Número máximo de clientes que pueden participar simultáneamente en la mesa.
-  - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la mesa.
+  - **NumeroJugadores:** Número máximo de clientes que pueden participar simultáneamente en la mesa.
+  - **LimiteApuesta:** Cantidad máxima de fichas que se permite apostar en la mesa.
 
-- **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
+- **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de fichas y que, al obtener una combinación ganadora, devuelve un premio.
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de fichas necesaria para realizar una jugada en la máquina.
   - **DineroInsertado:** Cantidad de fichas que introduce el cliente en la máquina, no las recupera si pierde.
