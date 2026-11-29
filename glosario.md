@@ -22,6 +22,7 @@
     - **Seguridad:** Rol que desempeña un empleado cuyo objetivo es proteger a las personas, los bienes y los inmuebles frente a riesgos o delitos.
     - **Crupier:** Rol que desempeña un empleado cuyo objetivo es dirigir y moderar los juegos de mesa del casino.
     - **Admin:** Rol que desempeña un empleado cuyo objetivo es administrar, supervisar y gestionar el funcionamiento general del casino, sus salas y los datos del sistema.
+    - **Camarero:** Rol que desempeña un empleado cuyo objetivo es cobrar y vender los productos del bar.
   - **Salario:** Paga mensual que recibe un empleado por su trabajo.
 
 - **Partida:** Periodo en el que se desarrolla un juego con uno o más clientes.
