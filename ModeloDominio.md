@@ -119,6 +119,9 @@
 - **Producto:**
   - **Con Factura (`*`):** Un mismo producto puede aparecer en cero o múltiples facturas distintas.
   - **Con Bar (`1`):** Cada producto pertenece al inventario del único bar del casino.
+ 
+- **EntidadBancaria:**
+  - **Con Cliente (`1..*`):** Una entidad bancaria gestiona las tarjetas de uno o varios clientes registrados en el casino.
 
 ---
 
@@ -130,7 +133,7 @@
 4. **Control de vetos:** Un `Cliente` con `Vetado = true` no puede reservar plaza ni participar en ninguna `Partida` ni utilizar máquinas.
 5. **Participación simultánea:** Un `Cliente` solo puede participar en una única `Partida` activa a la vez (controlado a través de sus facturas activas).
 6. **Coherencia horaria:** En toda `Partida`, `hora_final` debe ser siempre posterior a `hora_inicio`.
-7. **Saldo para fichas:** Un `Cliente` con `DineroTarjeta` insuficiente no puede comprar `Fichas`.
+7. **Saldo y autorización bancaria para fichas:** Todo `Cliente` debe estar asociado a una única `EntidadBancaria` válida; si la `EntidadBancaria` no autoriza la operación por `DineroTarjeta` insuficiente, el `Cliente` no puede comprar `Fichas`.
 8. **Un juego por sala:** Cada `Sala` aloja partidas de un único `Juego`. (`Bar` es una entidad independiente y no cuenta como sala).
 9. **Salas cerradas:** Una `Sala` con `Abierta = false` no puede tener ninguna `Partida` en curso.
 10. **Acceso a salas privadas:** Solo los clientes autorizados expresamente por el `Admin` (y que no estén vetados) pueden reservar plaza en una `Sala` con `Privada = true`.
