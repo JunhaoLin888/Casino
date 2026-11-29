@@ -21,7 +21,7 @@
   - **FechaNacimiento:** Día, mes y año de nacimiento del empleado.
   - **Salario:** Paga mensual que recibe un empleado por su trabajo.
   - **Fichaje:** Periodo de tiempo en el que el empleado debe estar trabajando.
-  -**Trabajando:** Indica si el empleado está trabajando o no.
+  - **Trabajando:** Indica si el empleado está trabajando o no.
   - **ROL:** Papel que desempeña cada empleado:
 
     - **Limpieza:** Rol que desempeña un empleado cuyo objetivo es eliminar la suciedad, el polvo, las manchas, los residuos y los malos olores del casino.
@@ -76,6 +76,6 @@
 - **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
-  - **Dinero Insertado:** Cantidad de dinero que introduce el cliente en la máquina, y que por tanto pertenecerá al casino si este pierde.
-  - **Premio:** Cantidad  de dinero que recibe el cliente si gana, por tanto es dinero que el casino le da al cliente.
+  - **DineroInsertado:** Cantidad de dinero que introduce el cliente en la máquina, y que pasa a ser del casino si este pierde.
+  - **Premio:** Cantidad de dinero que recibe el cliente si gana, por tanto es dinero que el casino le da al cliente.
 
