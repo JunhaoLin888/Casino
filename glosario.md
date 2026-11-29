@@ -12,23 +12,28 @@
   - **DineroTarjeta:** Dinero disponible en la tarjeta de crédito/débito del cliente. Si el saldo es insuficiente, el cliente no podrá comprar fichas.
   - **Registrado:** Estado de un cliente dado de alta en el sistema del casino, lo que le permite acceder a sus servicios y participar en partidas mientras no esté vetado. Al darse de baja, sus datos personales se eliminan del sistema (salvo que figure como vetado).
 
+- **Entidad bancaria:** Entidad externa al sistema que gestiona la tarjeta y la cuenta del cliente. Valida el pago y el saldo disponible (DineroTarjeta) cuando el cliente compra fichas y abona en su cuenta el dinero que gana en una máquina.
+
 - **Empleado:** Sujeto que trabaja en el casino y realiza la actividad definida por su rol.
   - **DNI:** Número de identificación único del empleado.
   - **Nombre:** Nombre del empleado (se pueden repetir).
   - **Apellidos:** Apellidos del empleado (se pueden repetir).
   - **FechaNacimiento:** Día, mes y año de nacimiento del empleado.
+  - **Salario:** Paga mensual que recibe un empleado por su trabajo.
+  - **Fichaje:** Periodo de tiempo en el que el empleado debe estar trabajando.
+  -**Trabajando:** Indica si el empleado está trabajando o no.
   - **ROL:** Papel que desempeña cada empleado:
     - **Limpieza:** Rol que desempeña un empleado cuyo objetivo es eliminar la suciedad, el polvo, las manchas, los residuos y los malos olores del casino.
     - **Seguridad:** Rol que desempeña un empleado cuyo objetivo es proteger a las personas, los bienes y los inmuebles frente a riesgos o delitos.
     - **Crupier:** Rol que desempeña un empleado cuyo objetivo es dirigir y moderar los juegos de mesa del casino.
     - **Admin:** Rol que desempeña un empleado cuyo objetivo es administrar, supervisar y gestionar el funcionamiento general del casino, sus salas y los datos del sistema.
     - **Camarero:** Rol que desempeña un empleado cuyo objetivo es cobrar y vender los productos del bar.
-  - **Salario:** Paga mensual que recibe un empleado por su trabajo.
 
 - **Partida:** Periodo en el que se desarrolla un juego con uno o más clientes.
   - **idPartida:** Número de identificación único de cada partida.
   - **hora_inicio:** Hora en la que empieza la partida.
   - **hora_final:** Hora en la que finaliza la partida.
+  - **Bote:** Suma del dinero puesto por cada participante a repartir según las normas del juego y quién gane.
 
 - **Sala:** Lugar en el que se desarrollan una o más partidas de un solo juego.
   - **IdSala:** Número de identificación único de cada sala.
@@ -70,3 +75,6 @@
 - **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
+  - **Dinero Insertado:** Cantidad de dinero que introduce el cliente en la máquina, y que por tanto pertenecerá al casino si este pierde.
+  - **Premio:** Cantidad  de dinero que recibe el cliente si gana, por tanto es dinero que el casino le da al cliente.
+
