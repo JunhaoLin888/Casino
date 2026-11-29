@@ -24,17 +24,18 @@
 
 ## 2. Tabla de relaciones
 
-| | Factura | Cliente | Partida | Juego | Sala | Empleado | Bar | Mobiliario | Producto |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Factura** | | 1 | 0..1 | | | | | | * |
-| **Cliente** | * | | | | | | 0..1 | | |
-| **Partida** | 1..* | | | 1 | | | | | |
-| **Juego** | | | * | | 1..* | | | | |
-| **Sala** | | | | 1 | | 1..* | | * | |
-| **Empleado** | | | | | * | | 0..1 | | |
-| **Bar** | | * | | | | 1..* | | | * |
-| **Mobiliario** | | | | | 1 | | | | |
-| **Producto** | * | | | | | | 1 | | |
+| | Entidad Bancaria | Factura | Cliente | Partida | Juego | Sala | Empleado | Bar | Mobiliario | Producto |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Entidad Bancaria** | | | 1..* | | | | | | | |
+| **Factura** | | | 1 | 0..1 | | | | | | * |
+| **Cliente** | 1 | * | | | | | | 0..1 | | |
+| **Partida** | | 1..* | | | 1 | | | | | |
+| **Juego** | | | | * | | 1..* | | | | |
+| **Sala** | | | | | 1 | | 1..* | | * | |
+| **Empleado** | | | | | | * | | 0..1 | | |
+| **Bar** | | | * | | | | 1..* | | | * |
+| **Mobiliario** | | | | | | 1 | | | | |
+| **Producto** | | * | | | | | | 1 | | |
 
 ---
 
@@ -42,7 +43,12 @@
 
 
 ```text
-                     ┌──────────────┐
+┌──────────────────┐
+                     │ Entidad Bancaria │
+                     └────────┬─────────┘
+                              │ 1
+                         1..* │
+                     ┌────────┴─────┐
                      │   Cliente    │
                      └─┬──────────┬─┘
                      * │          │ 1
