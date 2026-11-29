@@ -7,40 +7,34 @@
   - **Nombre:** Nombre del cliente (se puede repetir).
   - **Apellidos:** Apellidos del cliente (se pueden repetir).
   - **FechaNacimiento:** Día, mes y año de nacimiento del cliente.
-  - **Fichas:** Crédito propiedad del cliente válido para jugar partidas o utilizar máquinas en el casino. Se obtienen comprándolas con tarjeta y pueden canjearse de vuelta por dinero real.
+  - **Fichas:** Crédito válido para jugar partidas en cualquier juego del casino. Las fichas se obtienen pagando dinero real con la tarjeta de crédito/débito de cada cliente.
   - **Vetado:** Indica si un cliente ha sido expulsado del casino o no.
+  - **DineroTarjeta:** Dinero disponible en la tarjeta de crédito/débito del cliente. Si el saldo es insuficiente, el cliente no podrá comprar fichas.
   - **Registrado:** Estado de un cliente dado de alta en el sistema del casino, lo que le permite acceder a sus servicios y participar en partidas mientras no esté vetado. Al darse de baja, sus datos personales se eliminan del sistema (salvo que figure como vetado).
-
-- **Entidad bancaria:** Entidad externa al sistema que gestiona la tarjeta y la cuenta del cliente. Autoriza el cobro cuando el cliente compra fichas (si dispone de saldo suficiente) y recibe el abono correspondiente cuando el cliente canjea sus fichas por dinero.
 
 - **Empleado:** Sujeto que trabaja en el casino y realiza la actividad definida por su rol.
   - **DNI:** Número de identificación único del empleado.
-  - **Nombre:** Nombre del empleado (se puede repetir).
+  - **Nombre:** Nombre del empleado (se pueden repetir).
   - **Apellidos:** Apellidos del empleado (se pueden repetir).
   - **FechaNacimiento:** Día, mes y año de nacimiento del empleado.
-  - **Salario:** Paga mensual que recibe un empleado por su trabajo.
-  - **HoraEntrada:** Hora a la que el empleado inicia su jornada laboral.
-  - **HoraSalida:** Hora a la que el empleado finaliza su jornada laboral.
-  - **Trabajando:** Indica si el empleado está trabajando o no.
-  - **ROL:** Papel que desempeña cada empleado:
+  - **Rol:** Papel que desempeña cada empleado:
     - **Limpieza:** Rol que desempeña un empleado cuyo objetivo es eliminar la suciedad, el polvo, las manchas, los residuos y los malos olores del casino.
     - **Seguridad:** Rol que desempeña un empleado cuyo objetivo es proteger a las personas, los bienes y los inmuebles frente a riesgos o delitos.
     - **Crupier:** Rol que desempeña un empleado cuyo objetivo es dirigir y moderar los juegos de mesa del casino.
     - **Admin:** Rol que desempeña un empleado cuyo objetivo es administrar, supervisar y gestionar el funcionamiento general del casino, sus salas y los datos del sistema.
-    - **Camarero:** Rol que desempeña un empleado cuyo objetivo es cobrar y vender los productos del bar.
-      
+  - **Salario:** Paga mensual que recibe un empleado por su trabajo.
+
 - **Partida:** Periodo en el que se desarrolla un juego con uno o más clientes.
   - **IdPartida:** Número de identificación único de cada partida.
   - **HoraInicio:** Hora en la que empieza la partida.
   - **HoraFinal:** Hora en la que finaliza la partida.
-  - **Bote:** Suma de fichas puestas por cada participante a repartir según las normas del juego y quién gane.
 
 - **Sala:** Lugar en el que se desarrollan una o más partidas de un solo juego.
   - **IdSala:** Número de identificación único de cada sala.
   - **Privada:** Indica si una sala es exclusiva del casino y se reserva para el uso de personas determinadas.
   - **Abierta:** Indica si la sala está abierta o no.
 
-- **Factura:** Documento que emite el casino al cliente para reservar una partida.
+- **Factura:** Documento que genera el cliente para reservar una partida.
   - **NumeroFactura:** Número de identificación único de cada factura.
   - **Importe:** Monto total de dinero gastado en la factura.
 
@@ -70,11 +64,8 @@
 - **Mesa:** Especialización de juego correspondiente a los juegos de mesa dirigidos por un crupier dentro del casino.
   - **NumeroMesa:** Número de identificación único de cada mesa.
   - **NumeroJugadores:** Número máximo de clientes que pueden participar simultáneamente en la mesa.
-  - **LimiteApuesta:** Cantidad máxima de fichas que se permite apostar en la mesa.
+  - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la mesa.
 
-- **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de fichas y que, al obtener una combinación ganadora, devuelve un premio.
+- **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
   - **NumeroMaquina:** Código o identificador único de cada máquina.
-  - **ApuestaMinima:** Cantidad mínima de fichas necesaria para realizar una jugada en la máquina.
-  - **DineroInsertado:** Cantidad de fichas que introduce el cliente en la máquina, no las recupera si pierde.
-  - **Premio:** Cantidad de fichas que recibe el cliente si gana.
-
+  - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
