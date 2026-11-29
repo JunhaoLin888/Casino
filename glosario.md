@@ -23,6 +23,7 @@
   - **Fichaje:** Periodo de tiempo en el que el empleado debe estar trabajando.
   -**Trabajando:** Indica si el empleado está trabajando o no.
   - **ROL:** Papel que desempeña cada empleado:
+
     - **Limpieza:** Rol que desempeña un empleado cuyo objetivo es eliminar la suciedad, el polvo, las manchas, los residuos y los malos olores del casino.
     - **Seguridad:** Rol que desempeña un empleado cuyo objetivo es proteger a las personas, los bienes y los inmuebles frente a riesgos o delitos.
     - **Crupier:** Rol que desempeña un empleado cuyo objetivo es dirigir y moderar los juegos de mesa del casino.
