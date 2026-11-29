@@ -11,6 +11,8 @@
   - **Vetado:** Indica si un cliente ha sido expulsado del casino o no.
   - **DineroTarjeta:** Dinero disponible en la tarjeta de crédito/débito del cliente. Si el saldo es insuficiente, el cliente no podrá comprar fichas.
   - **Registrado:** Estado de un cliente dado de alta en el sistema del casino, lo que le permite acceder a sus servicios y participar en partidas mientras no esté vetado. Al darse de baja, sus datos personales se eliminan del sistema (salvo que figure como vetado).
+ 
+  - **EntidadBancaria:** Entidad externa al sistema que gestiona la tarjeta del cliente y autoriza el cobro cuando este compra fichas (o el abono cuando las canjea).
 
 - **Empleado:** Sujeto que trabaja en el casino y realiza la actividad definida por su rol.
   - **DNI:** Número de identificación único del empleado.
@@ -29,6 +31,8 @@
   - **IdPartida:** Número de identificación único de cada partida.
   - **HoraInicio:** Hora en la que empieza la partida.
   - **HoraFinal:** Hora en la que finaliza la partida.
+  - **Bote:** Suma total de dinero o fichas apostadas entre todos los participantes de la partida.
+  - **Premio:** Cantidad de dinero o fichas que recibe el ganador (o ganadores) al finalizar la partida.
 
 - **Sala:** Lugar en el que se desarrollan una o más partidas de un solo juego.
   - **IdSala:** Número de identificación único de cada sala.
@@ -70,3 +74,5 @@
 - **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
+  - **CantidadIntroducida:** Cantidad de dinero o fichas que introduce el cliente para jugar en la máquina.
+  - **Premio:** Cantidad de dinero o fichas que recibe el cliente si obtiene una combinación ganadora.
