@@ -17,12 +17,13 @@
   - **Nombre:** Nombre del empleado (se pueden repetir).
   - **Apellidos:** Apellidos del empleado (se pueden repetir).
   - **FechaNacimiento:** Día, mes y año de nacimiento del empleado.
+  - **Salario:** Paga mensual que recibe un empleado por su trabajo.
   - **Rol:** Papel que desempeña cada empleado:
     - **Limpieza:** Rol que desempeña un empleado cuyo objetivo es eliminar la suciedad, el polvo, las manchas, los residuos y los malos olores del casino.
     - **Seguridad:** Rol que desempeña un empleado cuyo objetivo es proteger a las personas, los bienes y los inmuebles frente a riesgos o delitos.
     - **Crupier:** Rol que desempeña un empleado cuyo objetivo es dirigir y moderar los juegos de mesa del casino.
     - **Admin:** Rol que desempeña un empleado cuyo objetivo es administrar, supervisar y gestionar el funcionamiento general del casino, sus salas y los datos del sistema.
-  - **Salario:** Paga mensual que recibe un empleado por su trabajo.
+  
 
 - **Partida:** Periodo en el que se desarrolla un juego con uno o más clientes.
   - **IdPartida:** Número de identificación único de cada partida.
