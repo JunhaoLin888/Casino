@@ -12,7 +12,7 @@
   - **DineroTarjeta:** Dinero disponible en la tarjeta de crédito/débito del cliente. Si el saldo es insuficiente, el cliente no podrá comprar fichas.
   - **Registrado:** Estado de un cliente dado de alta en el sistema del casino, lo que le permite acceder a sus servicios y participar en partidas mientras no esté vetado. Al darse de baja, sus datos personales se eliminan del sistema (salvo que figure como vetado).
  
-  - **EntidadBancaria:** Entidad externa al sistema que gestiona la tarjeta del cliente y autoriza el cobro cuando este compra fichas (o el abono cuando las canjea).
+- **EntidadBancaria:** Entidad externa al sistema que gestiona la tarjeta del cliente y autoriza el cobro cuando este compra fichas (o el abono cuando las canjea).
 
 - **Empleado:** Sujeto que trabaja en el casino y realiza la actividad definida por su rol.
   - **DNI:** Número de identificación único del empleado.
