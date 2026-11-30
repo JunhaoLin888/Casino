@@ -141,3 +141,7 @@
 - **Sala, Juego (Mesa y Maquina) y Bar:** Se mantienen de forma permanente mientras estén dados de alta en el casino, actualizando dinámicamente su estado (`Abierta`, `Privada`, `Abierto`, `DineroDisponible`) o configuración (`numeroJugadores`, `LimiteApuesta`, `ApuestaMinima`).
 - **Producto:** Se conserva en el inventario del `Bar` mientras forme parte del catálogo, actualizando su `Stock` con cada venta o reposición.
 - **Mobiliario:** Se guarda el registro de cada `Modelo` junto con su `Cantidad` y la `Sala` a la que pertenece, actualizándose cuando se reubica o retira equipamiento.
+
+
+
+//BOOLEAN MIERDON = TRUE;
