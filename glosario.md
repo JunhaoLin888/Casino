@@ -14,7 +14,7 @@
 
 - **Empleado:** Sujeto que trabaja en el casino y realiza la actividad definida por su rol.
   - **DNI:** Número de identificación único del empleado.
-  - **Nombre:** Nombre del empleado (se pueden repetir).
+  - **Nombre:** Nombre del empleado (se puede repetir).
   - **Apellidos:** Apellidos del empleado (se pueden repetir).
   - **FechaNacimiento:** Día, mes y año de nacimiento del empleado.
   - **ROL:** Papel que desempeña cada empleado:
@@ -22,19 +22,20 @@
     - **Seguridad:** Rol que desempeña un empleado cuyo objetivo es proteger a las personas, los bienes y los inmuebles frente a riesgos o delitos.
     - **Crupier:** Rol que desempeña un empleado cuyo objetivo es dirigir y moderar los juegos de mesa del casino.
     - **Admin:** Rol que desempeña un empleado cuyo objetivo es administrar, supervisar y gestionar el funcionamiento general del casino, sus salas y los datos del sistema.
+    - **Camarero:** Rol que desempeña un empleado cuyo objetivo es atender el bar, vender productos y cobrar las consumiciones.
   - **Salario:** Paga mensual que recibe un empleado por su trabajo.
 
-- **Partida:** Periodo en el que se desarrolla un juego con uno o más clientes.
+- **Partida:** Periodo en el que se desarrolla un juego en una mesa concreta con uno o más clientes.
   - **idPartida:** Número de identificación único de cada partida.
   - **hora_inicio:** Hora en la que empieza la partida.
   - **hora_final:** Hora en la que finaliza la partida.
 
-- **Sala:** Lugar en el que se desarrollan una o más partidas de un solo juego.
+- **Sala:** Lugar del casino destinado a un único juego, en el que se ubican sus mesas o máquinas y se desarrollan las partidas correspondientes.
   - **IdSala:** Número de identificación único de cada sala.
   - **Privada:** Indica si una sala es exclusiva del casino y se reserva para el uso de personas determinadas.
   - **Abierta:** Indica si la sala está abierta o no.
 
-- **Factura:** Documento que genera el cliente para reservar una partida.
+- **Factura:** Documento que genera el cliente para reservar una partida o registrar consumiciones del bar.
   - **NumeroFactura:** Número de identificación único de cada factura.
   - **Importe:** Monto total de dinero gastado en la factura.
 
@@ -50,22 +51,24 @@
   - **Stock:** Cantidad de unidades disponibles de ese producto en el bar.
 
 - **Mobiliario:** Muebles y equipamiento del casino.
-  - **Modelo:** Tipo de mueble
+  - **Modelo:** Tipo de mueble.
   - **Cantidad:** Número de muebles de cada modelo.
 
-- **Juego:** Tipo de actividad que se realiza en una partida.
+- **Juego:** Catálogo de tipos de actividad de juego que ofrece el casino, ya sea en mesa o en máquina.
   - **NumeroJuego:** Número de identificación único de cada juego.
   - **NombreJuego:** Identifica uno de los siguientes juegos:
     - **Ruleta:** Juego que consiste en predecir en qué casilla numerada caerá una bola tras girar dentro de una rueda horizontal.
     - **Poker:** Juego de cartas y estrategia cuyo objetivo principal es ganar el bote formando la mejor combinación de cinco cartas o logrando que los demás clientes se retiren.
     - **Dados:** Juego que consiste en apostar al resultado de lanzar dos dados en una mesa especial.
     - **BlackJack:** Juego que consiste en competir directamente contra el crupier para sumar 21 puntos o acercarse lo máximo posible sin pasarse.
+    - **Tragaperras:** Juego de azar en máquina en el que el cliente apuesta fichas o dinero para girar carretes y obtener premio al alinear combinaciones ganadoras.
 
-- **Mesa:** Especialización de juego correspondiente a los juegos de mesa dirigidos por un crupier dentro del casino.
+- **Mesa:** Estación física de juego ubicada en una sala, asociada a un juego de mesa concreto y dirigida por un crupier dentro del casino.
   - **NumeroMesa:** Número de identificación único de cada mesa.
-  - **numeroJugadores:** Número máximo de clientes que pueden participar simultáneamente en la mesa.
+  - **numeroJugadores:** Número máximo de clientes que pueden participar simultáneamente en la mesa; determina las plazas disponibles para reservar en una partida.
   - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la mesa.
 
-- **Maquina:** Dispositivo de juego del casino en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
+- **Maquina:** Dispositivo físico de juego ubicado en una sala y asociado a un juego del casino, en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
+  - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la máquina.
