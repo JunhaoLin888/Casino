@@ -11,3 +11,5 @@ Cambios con ayuda de Claude
 25/11/2026
 
 Nueva clase Rol para Empleado con sus atributos
+
+03/12/2026 — Apartado C (El plan de proyecto): Cambio de estructura de equipo a Descentralizado Controlado (apartados 6.1, 1.2.4 y 7.2). No afecta a Modelio ni a la SRS.
