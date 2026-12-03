@@ -155,7 +155,7 @@
 1. **Unicidad de DNI:** El atributo `DNI` es único e irrepetible tanto para cada `Cliente` como para cada `Empleado`.
 2. **Unicidad de identificadores:** Los atributos `idPartida`, `IdSala`, `NumeroFactura`, `IdProducto`, `NumeroJuego`, `NumeroMesa`, `NumeroMaquina` e `idApuesta` son únicos dentro de sus respectivas entidades.
 3. **Mayoría de edad:** Todo `Cliente` y `Empleado` debe ser mayor de edad según su `FechaNacimiento`.
-4. **Control de vetos:** Un `Cliente` con `Vetado = true` no puede reservar plaza ni participar en ninguna `Partida` ni utilizar máquinas.
+4. **Control de vetos:** Un `Cliente` con `Vetado = true` no puede comprar `Fichas`, reservar plaza, participar en ninguna `Partida` ni realizar apuestas. La prohibición de usar máquinas es una norma operativa del casino que el sistema no comprueba.
 5. **Participación simultánea:** Un `Cliente` solo puede participar en una única `Partida` a la vez (controlado a través de sus facturSSas).
 6. **Coherencia horaria:** En toda `Partida`, `hora_final` debe ser siempre posterior a `hora_inicio`.
 7. **Saldo para fichas:** Un `Cliente` con `DineroTarjeta` insuficiente no puede comprar `Fichas`.
