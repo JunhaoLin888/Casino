@@ -18,25 +18,28 @@
 - **Mesa:** `int NumeroMesa`, `int numeroJugadores`, `double LimiteApuesta`
 - **Maquina:** `String NumeroMaquina`, `double ApuestaMinima`, `double LimiteApuesta`
 
+-**Apuesta:** `String idapuesta`, `int importe`, `int premio`, `boolean premioPagado`
+
 > **Nota de modelado:** Ninguna clase incluye listas o arrays procedentes de otras clases como atributos, ya que las asociaciones se representan mediante relaciones y cardinalidades en el diagrama de Modelio. `Juego` actúa como catálogo de tipos de juego, mientras que `Mesa` y `Maquina` son entidades independientes asociadas a una `Sala` y a un `Juego`.
 
 ---
 
 ## 2. Tabla de relaciones
 
-| | Factura | Cliente | Partida | Juego | Sala | Mesa | Maquina | Empleado | Bar | Mobiliario | Producto |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Factura** | | 1 | 0..1 | | | | | | | | * |
-| **Cliente** | * | | | | | | | | 0..1 | | |
-| **Partida** | 1..* | | | 1 | | 1 | | | | | |
-| **Juego** | | | * | | 0..* | 0..* | 0..* | | | | |
-| **Sala** | | | | 1 | | 0..* | 0..* | 1..* | | * | |
-| **Mesa** | | | 0..* | 1 | 1 | | | | | | |
-| **Maquina** | | | | 1 | 1 | | | | | | |
-| **Empleado** | | | | | * | | | | 0..1 | | |
-| **Bar** | | * | | | | | | 1..* | | | * |
-| **Mobiliario** | | | | | 1 | | | | | | |
-| **Producto** | * | | | | | | | | 1 | | |
+| | Factura | Cliente | Partida | Juego | Sala | Mesa | Maquina | Empleado | Bar | Mobiliario | Producto | Apuesta |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Factura** | | 1 | 0..1 | | | | | | | | * | |
+| **Cliente** | * | | | | | | | | 0..1 | | | * |
+| **Partida** | 1..* | | | 1 | | 1 | | | | | | * |
+| **Juego** | | | * | | 0..* | 0..* | 0..* | | | | | |
+| **Sala** | | | | 1 | | 0..* | 0..* | 1..* | | * | | |
+| **Mesa** | | | 0..* | 1 | 1 | | | | | | | |
+| **Maquina** | | | | 1 | 1 | | | | | | | |
+| **Empleado** | | | | | * | | | | 0..1 | | | |
+| **Bar** | | * | | | | | | 1..* | | | * | |
+| **Mobiliario** | | | | | 1 | | | | | | | |
+| **Producto** | * | | | | | | | | 1 | | | |
+| **Apuesta** | | 1 | 1 | | | | | | | | | |
 
 ---
 
@@ -44,22 +47,22 @@
 
 ```text
                      ┌──────────────┐
-                     │   Cliente    │
-                     └─┬──────────┬─┘
-                     * │          │ 1
-            ┌──────────┘          └──────────┐
-       0..1 │                                │ *
-     ┌──────┴───────┐                 ┌──────┴───────┐
-     │     Bar      │                 │   Factura    │
-     └─┬──────────┬─┘                 └─┬──────────┬─┘
-  0..1 │        1 │                     │ *        │ 1..*
-       │          │   ┌──────────────┐  │          │
-       │          └───┤   Producto   ├──┘          │
-       │            * └──────────────┘ *           │
-  1..* │                                           │ 0..1
-┌──────┴───────┐                            ┌──────┴───────┐
-│   Empleado   │                            │   Partida    │
-└──────┬───────┘                            └─┬──────────┬─┘
+                     │   Cliente    ├────────────────────────────────────┐
+                     └─┬──────────┬─┘ 1                                  │
+                     * │          │ 1                                    │
+            ┌──────────┘          └──────────┐                           │
+       0..1 │                                │ *                         │
+     ┌──────┴───────┐                 ┌──────┴───────┐                   │
+     │     Bar      │                 │   Factura    │                   │
+     └─┬──────────┬─┘                 └─┬──────────┬─┘                   │
+  0..1 │        1 │                     │ *        │ 1..*                │
+       │          │   ┌──────────────┐  │          │                     │
+       │          └───┤   Producto   ├──┘          │                     │
+       │            * └──────────────┘ *           │                     │
+  1..* │                                           │ 0..1                │ *
+┌──────┴───────┐                            ┌──────┴───────┐      ┌──────┴───────┐
+│   Empleado   │                            │   Partida    ├──────┤   Apuesta    │
+└──────┬───────┘                            └─┬──────────┬─┘1    *└──────────────┘
   1..* │                                 0..* │          │ *
        │                      ┌───────────────┘          │
      * │                    1 │                          │
@@ -134,6 +137,9 @@
 - **Producto:**
   - **Con Factura (`*`):** Un mismo producto puede aparecer en cero o múltiples facturas distintas.
   - **Con Bar (`1`):** Cada producto pertenece al inventario del único bar del casino.
+- **Apuesta:**
+  - **Con Cliente (`1`):** Una apuesta solo puede y debe ser hecha por un único cliente 
+  - **Con Partida (`1`):** Una apuesta solo puede y debe pertenecer a una partida.
 
 ---
 
@@ -143,7 +149,7 @@
 2. **Unicidad de identificadores:** Los atributos `idPartida`, `IdSala`, `NumeroFactura`, `IdProducto`, `NumeroJuego`, `NumeroMesa` y `NumeroMaquina` son únicos dentro de sus respectivas entidades.
 3. **Mayoría de edad:** Todo `Cliente` y `Empleado` debe ser mayor de edad según su `FechaNacimiento`.
 4. **Control de vetos:** Un `Cliente` con `Vetado = true` no puede reservar plaza ni participar en ninguna `Partida` ni utilizar máquinas.
-5. **Participación simultánea:** Un `Cliente` solo puede participar en una única `Partida` activa a la vez (controlado a través de sus facturas activas).
+5. **Participación simultánea:** Un `Cliente` solo puede participar en una única `Partida` a la vez (controlado a través de sus facturSSas).
 6. **Coherencia horaria:** En toda `Partida`, `hora_final` debe ser siempre posterior a `hora_inicio`.
 7. **Saldo para fichas:** Un `Cliente` con `DineroTarjeta` insuficiente no puede comprar `Fichas`.
 8. **Un juego por sala y coherencia con mesas/máquinas:** Cada `Sala` aloja un único `Juego` (`Bar` es una entidad independiente y no cuenta como sala). Toda `Mesa`, `Maquina` o `Partida` ubicada en una `Sala` debe estar asociada al mismo `Juego` que dicha sala.
