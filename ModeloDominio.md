@@ -95,6 +95,7 @@
   - **Con Factura (`*`):** Un cliente puede generar cero o varias facturas a lo largo de su estancia.
   - **Con Bar (`0..1`):** Un cliente puede acudir opcionalmente al único bar del casino.
   - **Con Apuesta (`0..*`):** Un cliente puede hacer muchas o ninguna apuesta.
+  - **Con Sala (`0..*`):** Un cliente está autorizado en ninguna o muchas salas.
 
 - **Partida:**
   - **Con Factura (`1..*`):** Toda partida necesita al menos una factura asociada correspondiente a los clientes que participan en ella.
@@ -115,6 +116,7 @@
   - **Con Maquina (`0..*`):** Una sala puede contener cero o varias máquinas.
   - **Con Empleado (`1..*`):** Toda sala debe estar atendida por al menos un empleado.
   - **Con Mobiliario (`*`):** Una sala puede contener cero o varios tipos de mobiliario.
+  - **Con Cliente (`*`):** Una sala tiene ningún o muchos clientes autorizados.
 
 - **Mesa:**
   - **Con Sala (`1`):** Cada mesa está ubicada en una única sala.
