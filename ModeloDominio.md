@@ -30,7 +30,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Factura** | | 1 | 0..1 | | | | | | | | * | |
 | **Cliente** | * | | | | * | | | | 0..1 | | | * |
-| **Partida** | 1..* | | | 1 | | 1 | | | | 1 | | * |
+| **Partida** | * | | | 1 | | 1 | | | | 1 | | * |
 | **Juego** | | | * | | 0..* | 0..* | 0..* | | | | | |
 | **Sala** | | * | | 1 | | 0..* | 0..* | 1..* | | * | | |
 | **Mesa** | | | 0..* | 1 | 1 | | | | | | | |
@@ -55,7 +55,7 @@
  │       ┌──────┴───────┐                 ┌──────┴───────┐                   │
  │       │     Bar      │                 │   Factura    │                   │
  │       └─┬──────────┬─┘                 └─┬──────────┬─┘                   │
- │    0..1 │        1 │                     │ *        │ 1..*                │
+ │    0..1 │        1 │                     │ *        │ *                   │
  │         │          │   ┌──────────────┐  │          │                     │
  │         │          └───┤   Producto   ├──┘          │                     │
  │         │            * └──────────────┘ *           │                     │
@@ -63,7 +63,7 @@
  │  ┌──────┴───────┐                            ┌──────┴───────┐      ┌──────┴───────┐
  │  │   Empleado   │                            │   Partida    ├──────┤   Apuesta    │
  │  └──────┬───────┘                            └─┬──────┬───┬─┘1    *└──────────────┘
- │    1..* │                                 0..* │    * │   │ 0..1
+ │       * │                                 0..* │    * │   │ 0..1
  │         │                      ┌───────────────┘      │   └─────┐
  │       * │                    1 │                      │         │
  │* ┌──────┴───────┐       ┌──────┴───────┐              │         │
@@ -98,7 +98,7 @@
   - **Con Sala (`0..*`):** Un cliente está autorizado en ninguna o muchas salas.
 
 - **Partida:**
-  - **Con Factura (`1..*`):** Toda partida necesita al menos una factura asociada correspondiente a los clientes que participan en ella.
+  - **Con Factura (`1..*`):** Toda partida necesita cero o varias facturas asociada correspondiente a los clientes que participan en ella.
   - **Con Juego (`1`):** Cada partida se desarrolla en torno a un único juego.
   - **Con Mesa (`1`):** Cada partida se disputa en una única mesa concreta, cuyo atributo `numeroJugadores` determina las plazas disponibles para reservar.
   - **Con Apuesta (`0..*`):** Cada partida puede tener ninguna o varias depedniendo de los clientes.
@@ -114,7 +114,7 @@
   - **Con Juego (`1`):** Cada sala está destinada exclusivamente a un único juego.
   - **Con Mesa (`0..*`):** Una sala puede contener cero o varias mesas.
   - **Con Maquina (`0..*`):** Una sala puede contener cero o varias máquinas.
-  - **Con Empleado (`1..*`):** Toda sala debe estar atendida por al menos un empleado.
+  - **Con Empleado (`*`):** Toda sala debe estar atendida por cero o varios empleados.
   - **Con Mobiliario (`*`):** Una sala puede contener cero o varios tipos de mobiliario.
   - **Con Cliente (`*`):** Una sala tiene ningún o muchos clientes autorizados.
 
