@@ -164,7 +164,7 @@
 10. **Acceso a salas privadas:** Solo los clientes autorizados expresamente por el `Admin` (y que no estén vetados) pueden reservar plaza en una `Sala` con `Privada = true`.
 11. **Plazas y límites en mesas y máquinas:** Las plazas disponibles para reservar en una `Partida` (caso de uso 3.2.1.5) vienen determinadas por el atributo `numeroJugadores` (`> 0`) de su `Mesa` asociada; el número de clientes simultáneos en una partida nunca puede superar dicho límite. Asimismo, `LimiteApuesta` en `Mesa`, y tanto `ApuestaMinima` como `LimiteApuesta` en `Maquina`, deben ser valores positivos (`> 0`), cumpliendo `ApuestaMinima <= LimiteApuesta`.
 12. **Stock y precios en el bar:** El `Stock` de cada `Producto` y el `DineroDisponible` del `Bar` no pueden ser negativos (`>= 0`).
-13. **En apuestas:** Los atributos `premio` e `importe` no pueden ser negativos (`> 0`), `importe` no pueden ser superior a lo permitido (`<= LimiteApuesta`), su`Cliente` no puede estar vetado (`Vetado== false`).
+13. **En apuestas:** Los atributos `premio` e `importe` no pueden ser negativos (`> 0`), `importe` no pueden ser superior a lo permitido (`<= LimiteApuesta`).
 
 ---
 
