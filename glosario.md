@@ -68,7 +68,7 @@
   - **numeroJugadores:** Número máximo de clientes que pueden participar simultáneamente en la mesa; determina las plazas disponibles para reservar en una partida.
   - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la mesa.
 
-- **Maquina:** Dispositivo físico de juego ubicado en una sala y asociado a un juego del casino, en el que un cliente participa introduciendo una cantidad de dinero o fichas y que, al obtener una combinación ganadora, devuelve dinero.
+- **Maquina:** Dispositivo físico de juego ubicado en una sala y asociado a un juego del casino
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
   - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la máquina.
