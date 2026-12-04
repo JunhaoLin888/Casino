@@ -32,7 +32,7 @@
 | **Cliente** | * | | | | * | | | | 0..1 | | | * |
 | **Partida** | 0..* | | | 1 | | 1 | | | |  | | * |
 | **Juego** | | | * | | 0..* | 0..* | 0..* | | | | | |
-| **Sala** | | * | | 1 | | 0..* | 0..* | 1..* | | * | | |
+| **Sala** | | * | | 0..1 | | 0..* | 0..* | 1..* | | * | | |
 | **Mesa** | | | 0..* | 1 | 1 | | | | | | | |
 | **Maquina** | | | | 1 | 1 | | | | | | | |
 | **Empleado** | | | | | * | | | | 0..1 | | | |
@@ -74,7 +74,7 @@
       │    │     └────┤   Maquina    ├──────────┐     │  │         
       │    │          └──────────────┘          │     │  │         
       │    │                                  1 │   1 │  │1        
-      │    │     1                           ┌──┴─────┴──┴─────┐   
+      │    │     0..1                        ┌──┴─────┴──┴─────┐   
       │    └─────────────────────────────────┤      Juego      │   
       │                                      └─────────────────┘   
     * │                                                            
@@ -110,7 +110,7 @@
   - **Con Maquina (`0..*`):** Un juego puede tener asociadas cero o varias máquinas físicas.
 
 - **Sala:**
-  - **Con Juego (`1`):** Cada sala está destinada exclusivamente a un único juego.
+  - **Con Juego (`0..1`):** Una sala puede no tener juego asignado mientras es nueva. Una vez asignado, la sala queda destinada exclusivamente a ese único juego.
   - **Con Mesa (`0..*`):** Una sala puede contener cero o varias mesas.
   - **Con Maquina (`0..*`):** Una sala puede contener cero o varias máquinas.
   - **Con Empleado (`*`):** Toda sala debe estar atendida por cero o varios empleados.
@@ -157,7 +157,7 @@
 5. **Participación simultánea:** Un `Cliente` solo puede participar en una única `Partida` a la vez (controlado a través de sus facturSSas).
 6. **Coherencia horaria:** En toda `Partida`, `hora_final` debe ser siempre posterior a `hora_inicio`.
 7. **Saldo para fichas:** Un `Cliente` con `DineroTarjeta` insuficiente no puede comprar `Fichas`.
-8. **Un juego por sala y coherencia con mesas/máquinas:** Cada `Sala` aloja un único `Juego` (`Bar` es una entidad independiente y no cuenta como sala). Toda `Mesa`, `Maquina` o `Partida` ubicada en una `Sala` debe estar asociada al mismo `Juego` que dicha sala.
+8. **Un juego por sala y coherencia con mesas/máquinas:** Cada `Sala` aloja como máximo un `Juego` (`Bar` es una entidad independiente y no cuenta como sala). Toda `Mesa`, `Maquina` o `Partida` ubicada en una `Sala` debe estar asociada al mismo `Juego` que dicha sala.
 9. **Salas cerradas:** Una `Sala` con `Abierta = false` no puede tener ninguna `Partida` en curso.
 10. **Acceso a salas privadas:** Solo los clientes autorizados expresamente por el `Admin` (y que no estén vetados) pueden reservar plaza en una `Sala` con `Privada = true`.
 11. **Plazas y límites en mesas y máquinas:** Las plazas disponibles para reservar en una `Partida` (caso de uso 3.2.1.5) vienen determinadas por el atributo `numeroJugadores` (`> 0`) de su `Mesa` asociada; el número de clientes simultáneos en una partida nunca puede superar dicho límite. Asimismo, `LimiteApuesta` en `Mesa`, y tanto `ApuestaMinima` como `LimiteApuesta` en `Maquina`, deben ser valores positivos (`> 0`), cumpliendo `ApuestaMinima <= LimiteApuesta`.
