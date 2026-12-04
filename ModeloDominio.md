@@ -17,7 +17,7 @@
 - **Juego:** `int numeroJuego`, `String nombreJuego` *(Ruleta, Poker, Dados, BlackJack, Tragaperras)*
 - **Mesa:** `int numeroMesa`, `int numeroJugadores`, `int limiteApuesta`
 - **Maquina:** `int numeroMaquina`, `int apuestaMinima`, `int limiteApuesta`
-- **Apuesta:** `String idApuesta`, `int importe`, `int premio`, `boolean premioPagado`
+- **Apuesta:** `String idApuesta`, `int fichas`, `int premio`, `boolean premioPagado`
 
 > **Nota de modelado:** Ninguna clase incluye listas o arrays procedentes de otras clases como atributos, ya que las asociaciones se representan mediante relaciones y cardinalidades en el diagrama de Modelio. `Juego` actúa como catálogo de tipos de juego, mientras que `Mesa` y `Maquina` son entidades independientes asociadas a una `Sala` y a un `Juego`.
 
@@ -161,7 +161,7 @@
 10. **Acceso a salas privadas:** Solo los clientes autorizados expresamente por el `Admin` (y que no estén vetados) pueden reservar plaza en una `Sala` con `Privada = true`.
 11. **Plazas y límites en mesas y máquinas:** Las plazas disponibles para reservar en una `Partida` (caso de uso 3.2.1.5) vienen determinadas por el atributo `numeroJugadores` (`> 0`) de su `Mesa` asociada; el número de clientes simultáneos en una partida nunca puede superar dicho límite. Asimismo, `LimiteApuesta` en `Mesa`, y tanto `ApuestaMinima` como `LimiteApuesta` en `Maquina`, deben ser valores positivos (`> 0`), cumpliendo `ApuestaMinima <= LimiteApuesta`.
 12. **Stock y precios en el bar:** El `Stock` de cada `Producto` y el `DineroDisponible` del `Bar` no pueden ser negativos (`>= 0`).
-13. **En apuestas:** El `importe` de una `Apuesta` debe ser mayor que 0 (`> 0`) y no puede superar el `LimiteApuesta` de la `Mesa` de su `Partida`. El `premio` no puede ser negativo (`>= 0`), y vale 0 mientras no se haya pagado. El `Cliente` de la apuesta no puede estar vetado (`Vetado = false`). Una `Apuesta` solo puede tener su premio pagado una vez (`premioPagado`).
+13. **En apuestas:** La `fichas` de una `Apuesta` debe ser mayor que 0 (`> 0`) y no puede superar el `LimiteApuesta` de la `Mesa` de su `Partida`. El `premio` no puede ser negativo (`>= 0`), y vale 0 mientras no se haya pagado. El `Cliente` de la apuesta no puede estar vetado (`Vetado = false`). Una `Apuesta` solo puede tener su premio pagado una vez (`premioPagado`).
 
 ---
 
