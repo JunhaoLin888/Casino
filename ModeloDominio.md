@@ -15,8 +15,8 @@
 - **Producto:** `String idProducto`, `String nombre`, `double precioCompra`, `double precioVenta`, `int stock`
 - **Mobiliario:** `String modelo`, `int cantidad`
 - **Juego:** `int numeroJuego`, `String nombreJuego` *(Ruleta, Poker, Dados, BlackJack, Tragaperras)*
-- **Mesa:** `int numeroMesa`, `int numeroJugadores`, `double limiteApuesta`
-- **Maquina:** `int numeroMaquina`, `double apuestaMinima`, `double limiteApuesta`
+- **Mesa:** `int numeroMesa`, `int numeroJugadores`, `int limiteApuesta`
+- **Maquina:** `int numeroMaquina`, `int apuestaMinima`, `int limiteApuesta`
 - **Apuesta:** `String idApuesta`, `int importe`, `int premio`, `boolean premioPagado`
 
 > **Nota de modelado:** Ninguna clase incluye listas o arrays procedentes de otras clases como atributos, ya que las asociaciones se representan mediante relaciones y cardinalidades en el diagrama de Modelio. `Juego` actúa como catálogo de tipos de juego, mientras que `Mesa` y `Maquina` son entidades independientes asociadas a una `Sala` y a un `Juego`.
