@@ -72,3 +72,9 @@
   - **NumeroMaquina:** Código o identificador único de cada máquina.
   - **ApuestaMinima:** Cantidad mínima de dinero o fichas necesaria para realizar una jugada en la máquina.
   - **LimiteApuesta:** Cantidad máxima de dinero o fichas que se permite apostar en la máquina.
+
+- **Apuesta:** Registro de las fichas que un cliente apuesta en una partida de mesa y del premio que obtiene, cuyo importe anota el crupier cuando la jugada termina fuera del sistema.
+  - **idApuesta:** Código o identificador único de cada apuesta. 
+  - **importe:** Cantidad de fichas apostadas por el cliente; debe ser mayor que 0 y no superar el LimiteApuesta de la mesa de la partida.
+  - **premio:** Cantidad de fichas obtenidas como ganancia en la apuesta; no puede ser negativo y vale 0 mientras no se haya pagado. 
+  - **premioPagado:** Indica si el premio de la apuesta ya ha sido abonado al cliente, evitando que pueda pagarse más de una vez. 
