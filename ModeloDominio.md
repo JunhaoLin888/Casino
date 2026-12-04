@@ -8,7 +8,7 @@
 
 - **Cliente:** `String dni`, `String nombre`, `String apellidos`, `Date fechaNacimiento`, `int fichas`, `boolean vetado`, `double dineroTarjeta`, `boolean registrado`
 - **Empleado:** `String dni`, `String nombre`, `String apellidos`, `Date fechaNacimiento`, `String rol` *(crupier, limpieza, seguridad, admin, camarero)*, `double salario`, `boolean activo`
-- **Partida:** `String idPartida`, `Date horaInicio`, `Date horaFinal`, `String estado` *(programada, activa, finalizada)*
+- **Partida:** `String idPartida`, `Date hora_inicio`, `Date hora_final`, `String estado` *(programada, activa, finalizada)*
 - **Sala:** `String idSala`, `boolean privada`, `boolean abierta`
 - **Factura:** `String numeroFactura`, `double importe`, `string tipo`, `boolean cobrada`
 - **Bar:** `boolean abierto`, `double dineroDisponible`
@@ -162,7 +162,8 @@
 11. **Plazas y límites en mesas y máquinas:** Las plazas disponibles para reservar en una `Partida` (caso de uso 3.2.1.5) vienen determinadas por el atributo `numeroJugadores` (`> 0`) de su `Mesa` asociada; el número de clientes simultáneos en una partida nunca puede superar dicho límite. Asimismo, `LimiteApuesta` en `Mesa`, y tanto `ApuestaMinima` como `LimiteApuesta` en `Maquina`, deben ser valores positivos (`> 0`), cumpliendo `ApuestaMinima <= LimiteApuesta`.
 12. **Stock y precios en el bar:** El `Stock` de cada `Producto` y el `DineroDisponible` del `Bar` no pueden ser negativos (`>= 0`).
 13. **En apuestas:** La `fichas` de una `Apuesta` debe ser mayor que 0 (`> 0`) y no puede superar el `LimiteApuesta` de la `Mesa` de su `Partida`. El `premio` no puede ser negativo (`>= 0`), y vale 0 mientras no se haya pagado. El `Cliente` de la apuesta no puede estar vetado (`Vetado = false`). Una `Apuesta` solo puede tener su premio pagado una vez (`premioPagado`).
-14. **En facturas:** El `tipo` debe ser uno de los registrados `compra de fichas`, `partida` o `bar`. 
+14. **En facturas:** El `tipo` de una `factura` debe ser uno de los valores registrados: `compra de fichas`, `partida` o `bar`. Solo las `facturas` de `tipo` `partida` están asociadas a una `partida`.
+15. **En facturas:** Una `factura` de `bar` solo puede cobrarse una vez: `cobrada` pasa de false a true y no puede volver a cobrarse. 
 
 ---
 
