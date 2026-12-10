@@ -10,7 +10,7 @@
 - **Empleado:** `String dni`, `String nombre`, `String apellidos`, `Date fechaNacimiento`, `String rol` *(crupier, limpieza, seguridad, admin, camarero)*, `double salario`, `boolean activo`
 - **Partida:** `String idPartida`, `Date hora_inicio`, `Date hora_final`, `String estado` *(programada, activa, finalizada)*
 - **Sala:** `String idSala`, `boolean privada`, `boolean abierta`
-- **Factura:** `String numeroFactura`, `double importe`, `string tipo`, `boolean cobrada`
+- **Factura:** `String numeroFactura`, `double importe`, `String tipo`, `boolean cobrada`
 - **Bar:** `boolean abierto`, `double dineroDisponible`
 - **Producto:** `String idProducto`, `String nombre`, `double precioCompra`, `double precioVenta`, `int stock`
 - **Mobiliario:** `String modelo`, `int cantidad`
@@ -97,10 +97,10 @@
   - **Con Sala (`0..*`):** Un cliente está autorizado en ninguna o muchas salas.
 
 - **Partida:**
-  - **Con Factura (`0..*`):** Toda partida necesita cero o varias facturas asociada correspondiente a los clientes que participan en ella.
+  - **Con Factura (`0..*`):** Toda partida puede tener cero o varias facturas asociadas correspondiente a los clientes que participan en ella.
   - **Con Juego (`1`):** Cada partida se desarrolla en torno a un único juego.
   - **Con Mesa (`1`):** Cada partida se disputa en una única mesa concreta, cuyo atributo `numeroJugadores` determina las plazas disponibles para reservar.
-  - **Con Apuesta (`0..*`):** Cada partida puede tener ninguna o varias depedniendo de los clientes.
+  - **Con Apuesta (`0..*`):** Cada partida puede tener ninguna o varias dependiendo de los clientes.
 
 - **Juego:**
   - **Con Partida (`*`):** De un mismo juego pueden desarrollarse cero o varias partidas.
@@ -112,7 +112,7 @@
   - **Con Juego (`0..1`):** Una sala puede no tener juego asignado mientras es nueva. Una vez asignado, la sala queda destinada exclusivamente a ese único juego.
   - **Con Mesa (`0..*`):** Una sala puede contener cero o varias mesas.
   - **Con Maquina (`0..*`):** Una sala puede contener cero o varias máquinas.
-  - **Con Empleado (`*`):** Toda sala debe estar atendida por cero o varios empleados.
+  - **Con Empleado (`*`):** Toda sala puede estar atendida por cero o varios empleados.
   - **Con Mobiliario (`*`):** Una sala puede contener cero o varios tipos de mobiliario.
   - **Con Cliente (`*`):** Una sala tiene ningún o muchos clientes autorizados.
 
@@ -141,6 +141,7 @@
 - **Producto:**
   - **Con Factura (`*`):** Un mismo producto puede aparecer en cero o múltiples facturas distintas.
   - **Con Bar (`1`):** Cada producto pertenece al inventario del único bar del casino.
+ 
 - **Apuesta:**
   - **Con Cliente (`1`):** Una apuesta solo puede y debe ser hecha por un único cliente 
   - **Con Partida (`1`):** Una apuesta solo puede y debe pertenecer a una partida.
@@ -154,14 +155,14 @@
 3. **Mayoría de edad:** Todo `Cliente` y `Empleado` debe ser mayor de edad según su `FechaNacimiento`.
 4. **Control de vetos:** Un `Cliente` con `Vetado = true` no puede reservar plaza ni participar en ninguna `Partida`. Además, por norma del casino, no podrá utilizar máquinas; el sistema no registra el uso de máquinas, por lo que esta norma la aplica el personal de seguridad.
 5. **Participación simultánea:** Un `Cliente` solo puede participar en una única `Partida` no finalizada a la vez, es decir, desde que la reserva hasta que finaliza. Se controla a través de sus `Factura` asociadas a una `Partida` (las de compra de fichas y las del bar no cuentan).
-6. **Coherencia horaria:** En toda `Partida`, `hora_final` debe ser siempre posterior a `hora_inicio`.
+6. **Coherencia horaria:** En toda `Partida` finalizada, `hora_final` debe ser siempre posterior a `hora_inicio`.
 7. **Saldo para fichas:** Un `Cliente` con `DineroTarjeta` insuficiente no puede comprar `Fichas`.
 8. **Un juego por sala y coherencia con mesas/máquinas:** Cada `Sala` aloja como máximo un `Juego` (`Bar` es una entidad independiente y no cuenta como sala). Toda `Mesa`, `Maquina` o `Partida` ubicada en una `Sala` debe estar asociada al mismo `Juego` que dicha sala.
-9. **Salas cerradas:** Una `Sala` con `Abierta = false` no puede tener ninguna `Partida` en curso.
+9. **Salas cerradas:** Una `Sala` con `Abierta = false` no puede tener ninguna `Partida` en con `estado = activa` .
 10. **Acceso a salas privadas:** Solo los clientes autorizados expresamente por el `Admin` (y que no estén vetados) pueden reservar plaza en una `Sala` con `Privada = true`.
 11. **Plazas y límites en mesas y máquinas:** Las plazas disponibles para reservar en una `Partida` (caso de uso 3.2.1.5) vienen determinadas por el atributo `numeroJugadores` (`> 0`) de su `Mesa` asociada; el número de clientes simultáneos en una partida nunca puede superar dicho límite. Asimismo, `LimiteApuesta` en `Mesa`, y tanto `ApuestaMinima` como `LimiteApuesta` en `Maquina`, deben ser valores positivos (`> 0`), cumpliendo `ApuestaMinima <= LimiteApuesta`.
 12. **Stock y precios en el bar:** El `Stock` de cada `Producto` y el `DineroDisponible` del `Bar` no pueden ser negativos (`>= 0`).
-13. **En apuestas:** La `fichas` de una `Apuesta` debe ser mayor que 0 (`> 0`) y no puede superar el `LimiteApuesta` de la `Mesa` de su `Partida`. El `premio` no puede ser negativo (`>= 0`), y vale 0 mientras no se haya pagado. El `Cliente` de la apuesta no puede estar vetado (`Vetado = false`). Una `Apuesta` solo puede tener su premio pagado una vez (`premioPagado`).
+13. **En apuestas:** El valor de `fichas` de una `Apuesta` debe ser mayor que 0 (`> 0`) y no puede superar el `LimiteApuesta` de la `Mesa` de su `Partida`. El `premio` no puede ser negativo (`>= 0`), y vale 0 mientras no se haya pagado. El `Cliente` de la apuesta no puede estar vetado (`Vetado = false`). Una `Apuesta` solo puede tener su premio pagado una vez (`premioPagado`).
 14. **En facturas:** El `tipo` de una `factura` debe ser uno de los valores registrados: `compra de fichas`, `partida` o `bar`. Solo las `facturas` de `tipo` `partida` están asociadas a una `partida`.
 15. **En facturas:** Una `factura` de `bar` solo puede cobrarse una vez: `cobrada` pasa de false a true y no puede volver a cobrarse. 
 
