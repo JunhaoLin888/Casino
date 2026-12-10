@@ -30,4 +30,4 @@ Un *stakeholder* es cualquier persona, rol o entidad con influencia directa o in
 
 - **Gestión centralizada en `Admin`:** El rol **Admin** asume las tareas de gestión de clientes (altas, bajas, consultas y levantamiento de vetos), empleados, salas, mobiliario, juegos, mesas, máquinas, productos, bar y consulta de facturas, evitando crear roles adicionales innecesarios. Las reservas las hace el propio Cliente y las facturas las genera el sistema.
 - **Stakeholders que no son actores:** Los **Organismos reguladores**, la **Dirección del casino** y el equipo de **Limpieza** condicionan los requisitos del sistema, pero no aparecen como actores en los diagramas de casos de uso.
-- **Compra de fichas incluida:** La compra de fichas con tarjeta entra en el sistema, así que el **Cliente** es actor directo (se registra, compra fichas y reserva partidas) y la **Entidad bancaria** es un actor externo. actor directo.
+- **Compra de fichas incluida:** La compra de fichas con tarjeta entra en el sistema, así que el **Cliente** es actor directo (se registra, compra fichas y reserva partidas) y la **Entidad bancaria** es un actor externo.
