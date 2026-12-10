@@ -9,7 +9,7 @@
 - **Cliente:** `String dni`, `String nombre`, `String apellidos`, `Date fechaNacimiento`, `int fichas`, `boolean vetado`, `double dineroTarjeta`, `boolean registrado`
 - **Empleado:** `String dni`, `String nombre`, `String apellidos`, `Date fechaNacimiento`, `String rol` *(crupier, limpieza, seguridad, admin, camarero)*, `double salario`, `boolean activo`
 - **Partida:** `String idPartida`, `Date hora_inicio`, `Date hora_final`, `String estado` *(programada, activa, finalizada)*
-- **Sala:** `String idSala`, `boolean privada`, `boolean abierta`
+- **Sala:** `String idSala`, `boolean privada`, `boolean abierta` 
 - **Factura:** `String numeroFactura`, `double importe`, `String tipo`, `boolean cobrada`
 - **Bar:** `boolean abierto`, `double dineroDisponible`
 - **Producto:** `String idProducto`, `String nombre`, `double precioCompra`, `double precioVenta`, `int stock`
